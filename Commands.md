@@ -1,7 +1,5 @@
 # Commands and permissions
 
-Main command: `/clan` (aliases: `/clans`, `/powerclans`).
-
 ## For players
 
 | Command | Description | Permission |
@@ -32,8 +30,6 @@ Main command: `/clan` (aliases: `/clans`, `/powerclans`).
 | `/clan setglow <color>` | Teammate armor glow color | `powerclans.setglow` |
 | `/clan prefixColor` | Choose the clan prefix color | `powerclans.prefixColor` |
 | `/clan top [kills\|level]` | Top clans | `powerclans.top` |
-
-Some commands are available to the deputy — configure them in `config.yml` under `settings.ranks.zam.permissions`.
 
 ## Admin commands
 
