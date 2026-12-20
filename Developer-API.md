@@ -70,9 +70,3 @@ public void onCreate(ClanCreateEvent event) {
     }
 }
 ```
-
-## Notes
-
-- Methods work with the plugin's in-memory cache, so reading is cheap, but don't modify data from async threads.
-- If the plugin is disabled or not loaded, check `Bukkit.getPluginManager().isPluginEnabled("PowerClans")` first.
-- The API package is stable within 1.x, signatures won't change in minor releases.
