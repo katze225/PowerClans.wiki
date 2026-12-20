@@ -1,39 +1,34 @@
 # Developer API
 
-Main class: `me.katze.powerclans.api.PowerClansAPI`. There is a single instance:
+Entry point: `me.katze.powerclans.api.PowerClansAPI` (singleton).
 
 ```java
 PowerClansAPI api = PowerClansAPI.getInstance();
 ```
 
-In your plugin.yml:
-
+`plugin.yml`:
 ```yaml
-depend: [PowerClans]     # or softdepend
+depend: [PowerClans] # or softdepend
 ```
 
 ## Methods
 
-### Player clan
-
+### Player
 ```java
-String clan = api.getPlayerClan("Steve");        // clan name or null
+String clan = api.getPlayerClan("Steve"); // name or null
 boolean inClan = api.isPlayerInClan("Steve");
 boolean owner = api.isClanOwner("Steve");
 boolean same = api.arePlayersInSameClan("Steve", "Alex");
 ```
-
-Overloads with `UUID` and `Player` are available.
+`UUID` and `Player` overloads exist.
 
 ### Members
-
 ```java
-List<String> members = api.getClanMembers("Steve");   // null if not in a clan
+List<String> members = api.getClanMembers("Steve"); // null if not in clan
 int count = api.getClanMemberCount("ClanName");
 ```
 
 ### Clan
-
 ```java
 int level = api.getClanLevel("ClanName");
 long balance = api.getClanBalance("ClanName");
@@ -42,8 +37,7 @@ List<String> all = api.getAllClans();
 int total = api.getTotalClansCount();
 ```
 
-### Player shortcuts
-
+### Shortcuts by player
 ```java
 api.getClanLevelByPlayer("Steve");
 api.getClanBalanceByPlayer("Steve");
@@ -52,15 +46,14 @@ api.getClanOwnerByPlayer("Steve");
 ```
 
 ## Events
+Base class: `ClanEvent` (`Cancellable`, `getClanName()`).
 
-All events extend `ClanEvent` (implements `Cancellable`, has `getClanName()`).
-
-| Event | When | Extra methods |
-|---|---|---|
+| Event | Trigger | Extra |
+| --- | --- | --- |
 | `ClanCreateEvent` | Clan created | `getOwner()` |
 | `ClanDeleteEvent` | Clan deleted | `getDeleter()` |
-| `ClanJoinEvent` | Player joined | `getPlayer()` |
-| `ClanLeaveEvent` | Player left | `getPlayer()` |
+| `ClanJoinEvent` | Joined | `getPlayer()` |
+| `ClanLeaveEvent` | Left | `getPlayer()` |
 
 ```java
 @EventHandler
